@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: q3-mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - q3-app-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    image: sounakkkkkk/node-mongo-webapp:v1
+    container_name: q3-node-webapp
+    restart: unless-stopped
+    ports:
+      - "3005:3005"
+    environment:
+      PORT: "3005"
+      MONGO_URI: "mongodb://mongo:27017/devops_q3"
+      MONGO_DB: "devops_q3"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - q3-app-network
+
+networks:
+  q3-app-network:
+    driver: bridge
+
+volumes:
+  mongo_data:

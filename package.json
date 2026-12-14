@@ -1,0 +1,15 @@
+{
+  "name": "node-mongo-compose-app",
+  "version": "1.0.0",
+  "description": "Simple Node.js + MongoDB Web Application for DevOps Git, GitHub Actions & Docker Compose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -e \"require('fs').accessSync('server.js'); console.log('Build verification passed.');\" && node --check server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
