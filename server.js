@@ -38,7 +38,16 @@ app.get('/health', (req, res) => {
     status: 'ok',
     service: 'node-mongo-compose-app',
     mongoConnected,
-    version: '1.1.0',
+    version: '1.2.0',
+  });
+});
+
+app.get('/api/info', (req, res) => {
+  res.json({
+    app: 'node-mongo-compose-app',
+    version: '1.2.0',
+    feature: 'PR Workflow + GitHub Actions CI',
+    mongoConnected,
   });
 });
 
